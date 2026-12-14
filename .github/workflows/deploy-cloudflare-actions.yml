@@ -99,10 +99,20 @@ jobs:
         run: |
           set -euo pipefail
           target="$(git rev-parse --short=12 HEAD)"
-          live="$(curl -fsS --max-time 15 "${EDGE_EVER_DEPLOYMENT_URL%/}/api/health" \
-            | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("build",""), d.get("migration",""))')"
-          echo "live build/migration: ${live}"
-          case "${live}" in
-            "${target} "*) echo "Deployed \`${target}\` (migration ${live#* })." >> "${GITHUB_STEP_SUMMARY}" ;;
-            *) echo "Live Worker reports ${live}, expected ${target}." >&2; exit 1 ;;
-          esac
+          # A new Worker version can take a little while to reach every edge
+          # location, so poll instead of failing on the first stale response.
+          live=""
+          for attempt in $(seq 1 18); do
+            live="$(curl -fsS --max-time 15 -H 'Cache-Control: no-cache' "${EDGE_EVER_DEPLOYMENT_URL%/}/api/health" \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("build",""), d.get("migration",""))' || true)"
+            echo "attempt ${attempt}: live build/migration: ${live}"
+            case "${live}" in
+              "${target} "*)
+                echo "Deployed \`${target}\` (migration ${live#* })." >> "${GITHUB_STEP_SUMMARY}"
+                exit 0
+                ;;
+            esac
+            sleep 10
+          done
+          echo "Live Worker still reports ${live}, expected ${target}." >&2
+          exit 1
