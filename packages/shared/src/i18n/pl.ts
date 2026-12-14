@@ -3313,7 +3313,6 @@ export const pl = {
     existingOrder: "Obecna kolejność",
     titleAscending: "Tytuł (A–Z)",
     titleDescending: "Tytuł (Z–A)",
-    createdAscending: "Utworzono (najstarsze najpierw)",
     save: "Zapisz ustawienia",
     saved: "Ustawienia zapisane",
     chooseNotes: "Znajdź notatki, aby wybrać stronę główną lub wykluczyć je z witryny",

@@ -3513,7 +3513,6 @@ export const de = {
     "existingOrder": "Bestehende Reihenfolge",
     "titleAscending": "Titel (A–Z)",
     "titleDescending": "Titel (Z–A)",
-    "createdAscending": "Erstellt (älteste zuerst)",
     "save": "Einstellungen speichern",
     "saved": "Einstellungen gespeichert",
     "chooseNotes": "Notizen suchen, um eine Startseite auszuwählen oder sie von dieser Website auszuschließen",

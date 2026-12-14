@@ -3323,7 +3323,6 @@ export const zhCN = {
     existingOrder: "现有顺序",
     titleAscending: "标题升序（A–Z）",
     titleDescending: "标题降序（Z–A）",
-    createdAscending: "创建时间升序（先创建的在前）",
     save: "保存设置",
     saved: "设置已保存",
     chooseNotes: "搜索笔记，选择首页或从此站点排除",

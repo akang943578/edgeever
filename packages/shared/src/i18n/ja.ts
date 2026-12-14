@@ -3313,7 +3313,6 @@ export const ja = {
     existingOrder: "既存の順序",
     titleAscending: "タイトル（昇順）",
     titleDescending: "タイトル（降順）",
-    createdAscending: "作成日時（古い順）",
     save: "設定を保存",
     saved: "保存しました",
     chooseNotes: "ノートを検索してホームページの選択や公開の除外を行います",

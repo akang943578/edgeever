@@ -3323,7 +3323,6 @@ export const zhTW = {
     existingOrder: "現有順序",
     titleAscending: "標題升冪（A–Z）",
     titleDescending: "標題降冪（Z–A）",
-    createdAscending: "建立時間升冪（先建立的在前）",
     save: "儲存設定",
     saved: "設定已儲存",
     chooseNotes: "搜尋筆記，選擇首頁或從此站點排除",

@@ -3306,7 +3306,6 @@ export const enUS = {
     existingOrder: "Existing order",
     titleAscending: "Title (A–Z)",
     titleDescending: "Title (Z–A)",
-    createdAscending: "Created (oldest first)",
     save: "Save settings",
     saved: "Settings saved",
     chooseNotes: "Find notes to select a homepage or exclude from this site",
