@@ -3513,6 +3513,7 @@ export const es = {
     "existingOrder": "Orden existente",
     "titleAscending": "Título (A–Z)",
     "titleDescending": "Título (Z–A)",
+    "createdAscending": "Creación (más antiguas primero)",
     "save": "Guardar ajustes",
     "saved": "Ajustes guardados",
     "chooseNotes": "Busca notas para seleccionar una página de inicio o excluirlas de este sitio",

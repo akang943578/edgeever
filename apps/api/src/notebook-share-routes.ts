@@ -557,11 +557,12 @@ export const registerPublicNotebookShareRoutes = (
     if (!validToken(token)) return notFound(c, "Shared notebook not found");
     const root = await getNotebookSite(c.env.storage.db, token);
     if (!root) return notFound(c, "Shared notebook not found");
+    const createdAsc = root.settings.sortMode === "created-asc";
     const notebooks = await c.env.storage.db
       .prepare(
         `${publicTreeSql}
       SELECT n.id, n.parent_id AS parentId, n.name FROM notebooks n JOIN tree t ON n.id = t.id AND n.workspace_id = t.workspace_id
-      ORDER BY n.sort_order, n.name, n.id`,
+      ORDER BY ${createdAsc ? "n.created_at, n.id" : "n.sort_order, n.name, n.id"}`,
       )
       .bind(token)
       .all<PublicNotebookShare["notebooks"][number]>();
@@ -571,12 +572,12 @@ export const registerPublicNotebookShareRoutes = (
       .prepare(
         `${publicTreeSql}
       SELECT m.id, m.notebook_id AS notebookId, m.title FROM visible_memos m
-      WHERE m.is_deleted = 0 ORDER BY m.is_pinned DESC, m.updated_at DESC, m.id`,
+      WHERE m.is_deleted = 0 ORDER BY ${createdAsc ? "m.created_at, m.id" : "m.is_pinned DESC, m.updated_at DESC, m.id"}`,
       )
       .bind(token)
       .all<PublicNotebookShare["memos"][number]>();
     const { sortMode } = root.settings;
-    if (sortMode !== "existing") {
+    if (sortMode === "title" || sortMode === "title-desc") {
       const direction = sortMode === "title-desc" ? -1 : 1;
       notebooks.results.sort((left, right) => direction * compareNotebookSiteTitles(left, right));
       memos.results.sort((left, right) => direction * compareNotebookSiteTitles(left, right));

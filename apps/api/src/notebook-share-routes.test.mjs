@@ -166,6 +166,27 @@ describe("public notebook site controls", () => {
       .toEqual(["Section 10", "Section 2"]);
   });
 
+  test("created-asc orders notes and sections by creation time regardless of pins and updates", async () => {
+    const f = fixture();
+    f.db.run(`UPDATE memos SET created_at = CASE id WHEN 'memo_grand' THEN '2025-01-01T00:00:00.000Z'
+      WHEN 'memo_root' THEN '2025-01-02T00:00:00.000Z' ELSE '2025-01-03T00:00:00.000Z' END,
+      updated_at = CASE id WHEN 'memo_grand' THEN '2025-02-03' WHEN 'memo_root' THEN '2025-02-02' ELSE '2025-02-01' END,
+      is_pinned = (id = 'memo_child')`);
+    f.db.run(`UPDATE notebooks SET created_at = CASE id WHEN 'root' THEN '2024-01-01T00:00:00.000Z'
+      WHEN 'grandchild' THEN '2024-01-02T00:00:00.000Z' ELSE '2024-01-03T00:00:00.000Z' END`);
+    const directory = async () => (await (await f.request()).json()).share;
+    const before = await directory();
+    expect(before.memos.map((memo) => memo.title)[0]).toBe("memo_child");
+
+    const saved = await manage(f, "/site", { settings: { sortMode: "created-asc" } });
+    expect(saved.status).toBe(200);
+    const after = await directory();
+    expect(after.settings.sortMode).toBe("created-asc");
+    expect(after.memos.map((memo) => memo.title)).toEqual(["memo_grand", "memo_root", "memo_child"]);
+    expect(after.notebooks.filter((notebook) => notebook.parentId).map((notebook) => notebook.name))
+      .toEqual(["grandchild", "child"]);
+  });
+
   test("old share upgrade preserves scope, token, and password while settings patch is independent", async () => {
     const f = fixture(await hashPassword("old-password"));
     const before = f.db.query("SELECT token, password_hash FROM notebook_shares").get();

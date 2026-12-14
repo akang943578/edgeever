@@ -3513,6 +3513,7 @@ export const fr = {
     existingOrder: "Ordre existant",
     titleAscending: "Titre (A–Z)",
     titleDescending: "Titre (Z–A)",
+    createdAscending: "Création (plus anciennes d'abord)",
     save: "Enregistrer les paramètres",
     saved: "Paramètres enregistrés",
     chooseNotes: "Trouver des notes pour sélectionner une page d'accueil ou les exclure de ce site",
