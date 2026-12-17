@@ -55,6 +55,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ClipboardCopyNotice } from "./ClipboardCopyNotice";
+import { SidebarStarMilestoneCard } from "./SidebarStarMilestoneCard";
 import { copyTextToClipboard } from "@/lib/clipboard";
 import { NotebookTreeItem } from "./NotebookTreeItem";
 import { api, getConfiguredDesktopApiBaseUrl } from "@/lib/api";
@@ -618,6 +619,7 @@ export const NotebookPane = ({
   onRenameNotebook,
   onImportMarkdown,
   onEditNotebookAppearance,
+  onToggleAllNotes,
   onDeleteNotebook,
   onMoveNotebook,
   onMoveMemos,
@@ -658,6 +660,7 @@ export const NotebookPane = ({
   onRenameNotebook: (notebook: Notebook) => void;
   onImportMarkdown: (notebookId: string) => void;
   onEditNotebookAppearance: (notebook: Notebook) => void;
+  onToggleAllNotes: (notebook: Notebook) => void;
   onDeleteNotebook: (notebook: Notebook) => void;
   onMoveNotebook: (notebookId: string, targetNotebookId: string, position: NotebookDropPosition) => void;
   onMoveMemos: (memoIds: string[], targetNotebookId: string) => void;
@@ -1044,7 +1047,8 @@ export const NotebookPane = ({
                 onCopyNotebookId={handleCopyNotebookId}
                 onRenameNotebook={onRenameNotebook}
                 onImportMarkdown={onImportMarkdown}
-              onEditNotebookAppearance={onEditNotebookAppearance}
+                onEditNotebookAppearance={onEditNotebookAppearance}
+                onToggleAllNotes={onToggleAllNotes}
                 onDeleteNotebook={onDeleteNotebook}
                 onMoveNotebook={handleMoveNotebook}
                 onMoveMemos={onMoveMemos}
@@ -1173,6 +1177,13 @@ export const NotebookPane = ({
           </div>
         </TooltipProvider>
       ) : (
+      <>
+      <SidebarStarMilestoneCard
+        notebooks={notebooks}
+        isLoading={isLoading}
+        demoMode={demoMode}
+        collapsed={collapsed}
+      />
       <footer className="edgeever-workspace-sidebar-footer border-t border-[var(--workspace-divider)] px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
         <div className="space-y-1">
           {!window.edgeeverDesktop?.isAvailable && (
@@ -1219,6 +1230,7 @@ export const NotebookPane = ({
           </div>
         </div>
       </footer>
+      </>
       )}
       {idCopyNotice && (
         <ClipboardCopyNotice status={idCopyNotice.status}>
